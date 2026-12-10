@@ -93,6 +93,10 @@ export XAI_API_KEY={{ onepasswordRead "op://dotfiles/xAI API Key - dotfiles/cred
 
 export HOMEBREW_GITHUB_API_TOKEN={{ onepasswordRead "op://dotfiles/GitHub API Token - dotfiles/token" | trim }}
 
+# ===== togetherMade =====
+# A secret reference, not the secret: agent containers read the token with op at launch.
+export TOGETHERMADE_AGENT_GH_TOKEN_REFERENCE="op://dotfiles/togetherMade Agent GitHub Token - dotfiles/token"
+
 {{ end }}
 
 
