@@ -1,32 +1,18 @@
 <!-- SEMBLE_START -->
 ## Semble Code Search
 
-A `semble` MCP server is available with two tools:
-- `search` — search the codebase with a natural-language or code query.
-- `find_related` — find code similar to a specific file and line.
+Use semble's MCP tools to find code by describing what it does or naming a symbol, instead of grep. They return file paths and line numbers; the index is built on the first call and cached for the session.
 
-Use semble's `search` tool to find where something is implemented — instead of using Grep or Glob to discover files. After semble returns the file and line, navigate there directly and read that file. Do not grep for the same content again.
+- `search`: pass a natural-language or code `query` and the repository path or git URL as `repo` (a list searches several repos together). Results show the signature and first lines; set `max_snippet_lines` to `null` for the full chunk, or raise `top_k` for more results. Set `content` to `docs`, `config` or `all` to search beyond code.
+- `find_related`: pass `file_path` and `line` from a search result, plus the same `repo` and `content`, to find similar code.
 
-Pass `content="docs"` to the MCP search tool for documentation and prose, `content="config"` for config files, or `content="all"` for everything. On the CLI, use `--content docs`, `--content config`, or `--content all` instead.
-
-For CLI fallback or sub-agents without MCP access, use:
-
-```bash
-semble search "authentication flow" ./my-project --max-snippet-lines 10
-semble search "deployment guide" ./my-project --content docs
-semble search "database host port" ./my-project --content config
-semble find-related src/auth.py 42 ./my-project
-semble search "save model to disk" ./my-project --top-k 10
-```
-
-The index is built on first run and cached automatically. If `semble` is not on `$PATH`, use `uvx --from "semble[mcp]==0.9.0" semble`.
+If the MCP tools are unavailable, use the CLI instead, e.g. `semble search "authentication flow" ./my-project`, or `uvx --from "semble[mcp]==0.9.1" semble` if `semble` is not on `$PATH`.
 
 ### Workflow
 
-1. Call semble's `search` tool with a query describing what the code does or its name. The tool returns results with 10 lines of context each (function/class signature + first body lines, enough to confirm the location).
-2. Navigate directly to the top result's file and line. Read only the function or class at that location.
-3. Make the edit. Do not re-search or grep for the same content.
-4. Set the MCP search tool's `content` field to `docs`, `config`, or `all` when searching beyond code.
-5. Optionally use semble's `find_related` tool with `file_path`, `line`, and the same `content` selection to discover similar code elsewhere.
-6. Use Grep only when you need every occurrence of a literal string across the whole repo (e.g., all callers of a renamed function).
+1. Start with semble's `search` tool; set `content` when searching beyond code.
+2. Navigate directly to the returned file and line. Do not re-search or grep for the same content.
+3. Optionally use `find_related` with a result's `file_path` and `line` to discover related code.
+4. If the answer may live in a sibling repo, pass all relevant repo paths to one `search` call.
+5. Use a literal text search only when you need every occurrence of a literal string across the whole repo (e.g., all callers of a renamed function).
 <!-- SEMBLE_END -->
