@@ -1,3 +1,5 @@
+onepassword_account: "compound.1password.com"
+
 refresh_periods:
   day: "24h"
   week: "168h"

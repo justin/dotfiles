@@ -1,1 +1,1 @@
-{{- onepasswordRead "op://dotfiles/Personal SSH Key/private key" -}}
+{{- includeTemplate "onepassword-read" (list . "op://dotfiles/Personal SSH Key/private key") -}}

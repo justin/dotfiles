@@ -1,3 +1,3 @@
 [user]
-  email = {{ onepasswordRead "op://dotfiles/Personal SSH Key/email" }}
-  signingKey = {{ onepasswordRead "op://dotfiles/Personal SSH Key/public key" }} {{ onepasswordRead "op://dotfiles/Personal SSH Key/email" }}
+  email = {{ includeTemplate "onepassword-read" (list . "op://dotfiles/Personal SSH Key/email") }}
+  signingKey = {{ includeTemplate "onepassword-read" (list . "op://dotfiles/Personal SSH Key/public key") }} {{ includeTemplate "onepassword-read" (list . "op://dotfiles/Personal SSH Key/email") }}

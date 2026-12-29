@@ -20,8 +20,9 @@ trap 'rm -rf "$temporary_directory"' EXIT
 umask 077
 
 info "Reading the SSH identity from 1Password"
-op read "op://dotfiles/Personal SSH Key/private key" > "$temporary_private_key"
-op read "op://dotfiles/Personal SSH Key/public key" > "$temporary_public_key"
+account_args=({{ if eq .chezmoi.config.onepassword.mode "account" }}--account {{ .onepassword_account | quote }}{{ end }})
+op read "${account_args[@]}" "op://dotfiles/Personal SSH Key/private key" > "$temporary_private_key"
+op read "${account_args[@]}" "op://dotfiles/Personal SSH Key/public key" > "$temporary_public_key"
 
 install -d -m 700 "$identity_dir"
 

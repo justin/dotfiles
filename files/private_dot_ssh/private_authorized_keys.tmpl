@@ -1,4 +1,4 @@
 {{ range gitHubKeys .github_username -}}
 {{ .Key }}
 {{ end }}
-{{- onepasswordRead "op://dotfiles/Homelab Machine SSH Key/public key" }}
+{{- includeTemplate "onepassword-read" (list . "op://dotfiles/Homelab Machine SSH Key/public key") }}
