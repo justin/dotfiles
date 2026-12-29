@@ -11,12 +11,12 @@ type_exists() {
 
 # Returns true if the current operating system is Linux.
 is_linux() {
-  [[ $(uname) == "Linux" ]]
+  [[ $OSTYPE == linux* ]]
 }
 
 # Returns true if the current operating system is macOS.
 is_macos() {
-  [[ $(uname) == "Darwin" ]]
+  [[ $OSTYPE == darwin* ]]
 }
 
 # Determine if a command exists on the system.

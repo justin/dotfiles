@@ -27,11 +27,12 @@ source {{ joinPath .chezmoi.sourceDir "functions/_utilities" }}
 # Where our zsh configuration is located.
 export ZDOTDIR=$XDG_CONFIG_HOME/zsh
 
-# Save the location of the current completion dump file.
+# Save the location of the current completion dump file. zsh-autocomplete reads this.
 if [ -z "$ZSH_COMPDUMP" ]; then
   # Where to store the autocomplete speedup file(s)
-  export ZSH_COMPDUMP=$XDG_CACHE_HOME/zsh/.zcompdump-${SHORT_HOSTNAME:-$(hostname)}
+  export ZSH_COMPDUMP=$XDG_CACHE_HOME/zsh/.zcompdump-${SHORT_HOSTNAME:-$HOST}
 fi
+
 # Prevent zsh from suggesting a large buffer.
 export ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=40
 export ZSH_AUTOSUGGEST_HISTORY_IGNORE="cd *|ls*|exit|clear|history|pwd|la*|ll*|l*|man *|*--help*|*--version*|reload"
@@ -41,7 +42,7 @@ export _ZO_DATA_DIR=$XDG_DATA_HOME/zoxide
 
 # Use vi key bindings
 bindkey -v
-export KEYTIMEOUT=5 # 0.5 seconds to wait for a key sequence to complete
+export KEYTIMEOUT=5 # 0.05 seconds to wait for a key sequence to complete
 export KEYMAP=viins  # Start in insert mode
 
 # ===== Editor of Choice =====
@@ -49,7 +50,11 @@ export EDITOR="vim"
 export VISUAL=$EDITOR
 
 # The OS that we are running in.
-export OS="$(uname)"
+case $OSTYPE in
+  darwin*) export OS=Darwin ;;
+  linux*) export OS=Linux ;;
+  *) export OS="$(uname)" ;;
+esac
 
 # Silence warning that shows up in macOS 11.0 when launching a new Terminal window:
 # `shell_session_history_check:2: scalar parameter SHELL_SESSION_DID_HISTORY_CHECK created globally in function shell_session_history_check`
@@ -63,7 +68,6 @@ fi
 
 # ===== Python =====
 export PIP_CONFIG_FILE=$CONFIG_HOME/pip/pip.conf
-export POETRY_HOME=$CONFIG_HOME/pypoetry
 
 export UV_TOOL_BIN_DIR=$XDG_BIN_HOME
 export UV_TOOL_DIR=$XDG_DATA_HOME/uv/tools

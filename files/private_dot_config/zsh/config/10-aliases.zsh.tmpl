@@ -53,7 +53,12 @@ alias venv_create="$(which python3) -m venv .venv"
 alias j="$(which just) --justfile $XDG_CONFIG_HOME/just/justfile" --working-directory .
 alias jst='j'
 # For any recipe in my Justfile, create an alias for it.
-for recipe in `just --justfile $XDG_CONFIG_HOME/just/justfile --summary`; do
-  alias $recipe="just --justfile $XDG_CONFIG_HOME/just/justfile --working-directory . $recipe"
-done
+function __just_recipe_aliases() {
+  local recipe recipes
+  recipes="$(just --justfile "$XDG_CONFIG_HOME/just/justfile" --summary)" || return
+  for recipe in ${=recipes}; do
+    print -r -- "alias $recipe=${(qq):-just --justfile $XDG_CONFIG_HOME/just/justfile --working-directory . $recipe}"
+  done
+}
+source_cached just-aliases just "$XDG_CONFIG_HOME/just/justfile" -- __just_recipe_aliases
 {{ end }}

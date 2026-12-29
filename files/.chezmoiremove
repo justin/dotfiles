@@ -2,6 +2,7 @@ bin
 .gemini
 .config/colima
 .config/gemini
+.config/ghostty
 .config/claude/hooks/append_agentsmd_context.sh
 .config/pypoetry
 .config/zed

@@ -8,7 +8,7 @@ Everything is managed with chezmoi and follows the XDG Base Directory Specificat
 ## Platform compatibility
 
 Supported:
-- macOS (Intel and Apple Silicon)
+- macOS (Apple silicon)
 - Linux (Debian/Ubuntu-family)
 
 Not supported:
@@ -29,25 +29,24 @@ High-level, opinionated setup of:
   - zsh as primary shell
   - just as task runner for routine maintenance (updates, npm, Python tools)
 - Package management
-  - macOS: Homebrew (formulae, casks), mas (Mac App Store via Brewfile)
+  - macOS: Homebrew (formulae, casks), mas (Mac App Store)
   - Linux: apt and snap (via scripts and just tasks)
 - Version control and CLIs
-  - git, gh (GitHub CLI); optional Copilot CLI gh extension
+  - git, gh (GitHub CLI)
 - Secrets
   - 1Password CLI (op) for retrieving secrets in templates/scripts (skipped in ephemeral environments)
 - Editors
   - Vim and Neovim configs with XDG-aware paths, custom color scheme, statusline, fzf integration
-- Terminal/CLI tooling (installed via Brewfile and/or apt)
+- Terminal/CLI tooling (installed via Homebrew and/or apt)
   - Examples: fzf, ripgrep, eza, fd, jq, htop, bat, wget, aria2, tree, tmux, tmuxinator, git-lfs, zoxide, less
 - Language/tooling helpers
   - Node: npm globals update tasks
   - Python: uv for tool/venv/dependency management (via just tasks)
 - macOS developer setup
   - xcodes CLI to install Xcode
-  - Rosetta install on Apple Silicon when needed
 
 Notes:
-- Package lists for macOS are kept in Brewfiles under ~/.config; Linux package selections live in chezmoi data/templates.
+- Package lists live in files/.chezmoidata/macos.yml and files/.chezmoidata/ubuntu.yml.
 - Post-apply provisioning is handled by scripts in files/.chezmoiscripts/* (e.g., run_once_before/after, run_onchange).
 
 ## Install
@@ -101,10 +100,8 @@ the Terminal menu. `down` removes containers and networks but retains volumes.
 
 - files/ … chezmoi-managed sources, mapped into:
   - private_dot_config/ → ~/.config/
-    - homebrew/ → Brewfiles and bundle lists
     - just/ → justfile and automation
     - vim/, nvim/ → editor configs
-    - macOS bundle files (Brewfile, Brewfile-CLI, Brewfile-Fonts, Brewfile-MacAppStore)
   - dot_local/ → ~/.local/
   - .chezmoiscripts/ → lifecycle scripts (run_once_*, run_onchange_*)
   - .chezmoidata/ → templating data (e.g., ubuntu.yml, macos.yml)

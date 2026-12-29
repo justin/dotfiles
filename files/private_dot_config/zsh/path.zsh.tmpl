@@ -1,6 +1,12 @@
 {{ if eq .osid "darwin" }}
 # Ensure login shells, including BBEdit's non-interactive shell, have Homebrew's environment.
-eval "$({{ .homebrew.prefix }}/bin/brew shellenv)"
+# These are the values `brew shellenv` prints. Setting them here avoids running brew twice per
+# login shell. Its PATH entries are below and its completions are added to fpath in .zshrc.
+export HOMEBREW_PREFIX="{{ .homebrew.prefix }}"
+export HOMEBREW_CELLAR="$HOMEBREW_PREFIX/Cellar"
+export HOMEBREW_REPOSITORY="$HOMEBREW_PREFIX"
+[[ ":${INFOPATH:-}:" == *":$HOMEBREW_PREFIX/share/info:"* ]] ||
+  export INFOPATH="$HOMEBREW_PREFIX/share/info:${INFOPATH:-}"
 {{ end }}
 
 # Because macOS uses path_helper to set PATH, configure the complete search path
@@ -19,5 +25,9 @@ path=(
   /snap/bin(N)
   {{ end }}
   $XDG_DATA_HOME/cargo/bin(N)
+  {{- if eq .osid "darwin" }}
+  {{ .homebrew.prefix }}/bin
+  {{ .homebrew.prefix }}/sbin
+  {{- end }}
   $path
 )

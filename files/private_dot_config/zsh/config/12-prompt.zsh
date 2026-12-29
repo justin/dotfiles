@@ -10,7 +10,7 @@ local git_format="on ${PR_MAGENTA}%b${PR_RESET}${PR_MAGENTA}%u%c${PR_RESET}"
 # path, releative to ~ (/Users/justin becomes ~)
 local path_format="${PR_BOLD_GREEN}%~${PR_RESET}"
 # os
-local os="$(uname)"
+local os="$OS"
 
 # append the function to our array of precmd functions
 typeset -a precmd_functions

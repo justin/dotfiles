@@ -1,3 +1,3 @@
 if is_cmd zoxide; then
-  eval "$(zoxide init zsh --cmd cd)"
+  source_cached zoxide zoxide -- zoxide init zsh --cmd cd
 fi
