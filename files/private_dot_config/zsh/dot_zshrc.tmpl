@@ -51,5 +51,5 @@ for zsh_file ($ZDOTDIR/config/*.zsh) source $zsh_file
 {{- if eq .osid "darwin" }}
 for zsh_file ($ZDOTDIR/config/macos/*.zsh) source $zsh_file
 {{ else if eq .osid "linux-ubuntu" }}
-for zsh_file ($ZDOTDIR/config/ubuntu/*.zsh(N)) source $zsh
+for zsh_file ($ZDOTDIR/config/ubuntu/*.zsh(N)) source $zsh_file
 {{ end -}}

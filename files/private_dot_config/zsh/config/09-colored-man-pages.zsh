@@ -8,5 +8,5 @@ export LESS_TERMCAP_ue=$'\E[0m'
 export LESS_TERMCAP_us=$'\E[04;38;5;146m'
 
 if (( $+commands[batman] )); then
-  eval "$(batman --export-env)"
+  source_cached batman batman bat -- batman --export-env
 fi

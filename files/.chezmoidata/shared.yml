@@ -10,7 +10,7 @@ packages:
       - "@devcontainers/cli"
   pip:
     global:
-      - "youtube-dl"
+      - "yt-dlp"
       - "strip-tags"
       - "ttok"
       - "llm"

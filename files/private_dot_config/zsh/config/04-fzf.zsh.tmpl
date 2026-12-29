@@ -86,7 +86,7 @@ export FZF_DEFAULT_OPTS="--height 60% \
 --info right"
 
 # Set up fzf key bindings and fuzzy completion
-eval "$(fzf --zsh)"
+source_cached fzf fzf -- fzf --zsh
 
 if [[ -e "$HOME/.cache/zsh/external/fzf-git.sh" ]]; then
   source "$HOME/.cache/zsh/external/fzf-git.sh" || true
