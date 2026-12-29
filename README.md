@@ -52,7 +52,7 @@ Notes:
 
 ## Install
 
-This will install prerequisites (macOS: Xcode Command Line Tools, Homebrew; Linux: chezmoi into ~/.local/bin) and then apply the dotfiles via chezmoi.
+This will install prerequisites (macOS: Xcode Command Line Tools, Homebrew; Linux: zsh, chezmoi into ~/.local/bin) and then apply the dotfiles via chezmoi.
 
 Warning:
 - This may overwrite existing configuration files. Back up anything important before proceeding.
@@ -67,7 +67,7 @@ sh -c "$(curl -fsSL 'https://raw.githubusercontent.com/justin/dotfiles/main/inst
 What the installer does, at a glance:
 - Detects platform (macOS vs Linux)
 - macOS: installs Xcode CLTs if missing, installs or initializes Homebrew, installs chezmoi, then applies the repo
-- Linux: fetches chezmoi to ~/.local/bin and applies the repo from the local source directory
+- Linux: installs zsh if missing, fetches chezmoi to ~/.local/bin and applies the repo, cloning it unless run from a clone. Install the 1Password CLI first, except on ephemeral machines
 
 
 ## Day-2 operations (for me)

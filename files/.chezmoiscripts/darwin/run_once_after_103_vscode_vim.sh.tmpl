@@ -16,6 +16,6 @@ defaults write com.microsoft.VSCodeInsiders ApplePressAndHoldEnabled -bool false
 defaults write com.vscodium ApplePressAndHoldEnabled -bool false
 defaults write com.microsoft.VSCodeExploration ApplePressAndHoldEnabled -bool false
 defaults write com.exafunction.windsurf ApplePressAndHoldEnabled -bool false
-defaults delete -g ApplePressAndHoldEnabled
+defaults delete -g ApplePressAndHoldEnabled >/dev/null 2>&1 || true
 
 {{ end }}

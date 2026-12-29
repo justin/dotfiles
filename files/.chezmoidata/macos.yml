@@ -1,4 +1,11 @@
 machines:
+  # Used by any Mac whose hostname is not listed below.
+  default:
+    dock_tile_size: 48
+    sleep_minutes: 30
+    iterm2_width: 150
+    iterm2_height: 40
+    iterm2_font_size: 16
   mbp:
     dock_tile_size: 48
     sleep_minutes: 30

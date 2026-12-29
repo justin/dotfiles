@@ -59,6 +59,20 @@ else
   # POSIX way to get script's dir: https://stackoverflow.com/a/29834779/12156188
   script_dir="$(cd -P -- "$(dirname -- "$(command -v -- "$0")")" && pwd -P)"
 
-  echo "Running 'chezmoi $*'" >&2
-  exec "$chezmoi" init --apply "--source=$script_dir"
+  # Every chezmoi script here runs with zsh, which a new Debian or Ubuntu machine lacks.
+  if ! command -v zsh >/dev/null 2>&1; then
+    echo "${BOLD}⏳ Installing zsh...${NC}"
+    if [ "$(id -u)" -eq 0 ]; then
+      apt update && apt install -y zsh
+    else
+      sudo apt update && sudo apt install -y zsh
+    fi
+  fi
+
+  # Piped through `sh -c`, $0 is the shell, so script_dir is only a clone if it has our files.
+  if [ -f "$script_dir/.chezmoiroot" ]; then
+    exec "$chezmoi" init --apply "--source=$script_dir"
+  else
+    exec "$chezmoi" init --apply "$GITHUB_USERNAME"
+  fi
 fi
