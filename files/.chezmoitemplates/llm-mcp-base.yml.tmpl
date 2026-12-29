@@ -31,7 +31,7 @@ servers:
   1password:
     command: 1password-mcp
     enabled: true
-    tools: [claude, codex, copilot]
+    tools: [codex, copilot]
     platforms: [darwin]
 
   safari-mcp:
@@ -47,16 +47,6 @@ servers:
     command: npx
     args: ["@playwright/mcp@latest"]
     tools: []
-    platforms: [darwin]
-
-  applemusic:
-    # Absolute path required: Claude Desktop spawns MCP servers with the
-    # minimal launchd PATH, which doesn't include the uv tool bin dir
-    # (~/.local/bin) where `uv tool install` places this shim.
-    command: /Users/justinwilliams/.local/bin/applemusic-mcp
-    args: ["serve"]
-    enabled: true
-    tools: [claude]
     platforms: [darwin]
 
   semble:
