@@ -1,4 +1,4 @@
-#!/usr/bin/env zs
+#!/usr/bin/env zsh
 
 # Project Name:  $XcodeProject
 # Project Dir:   $XcodeProjectPath

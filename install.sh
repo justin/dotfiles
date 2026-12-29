@@ -17,9 +17,14 @@ readonly GITHUB_USERNAME="justin"
 readonly PLATFORM="$(uname)"
 
 if [ $PLATFORM = "Darwin" ]; then
-  if [ "${xcode-select -p 1>/dev/null;echo $?}" = 2 ]; then # only install Xcode Command Line Tools if not installed
+  if ! xcode-select -p >/dev/null 2>&1; then # only install Xcode Command Line Tools if not installed
     echo "${BOLD}⏳ Installing Xcode Command Line Tools...${NC}"
     xcode-select --install
+    # The installer runs in its own window, so wait for it before using Homebrew.
+    echo "Finish the installer window to continue, or press Ctrl-C to stop."
+    until xcode-select -p >/dev/null 2>&1; do
+      sleep 5
+    done
   else
     echo "${GREEN}✅ Xcode Command Line Tools already installed.${NC}"
   fi
