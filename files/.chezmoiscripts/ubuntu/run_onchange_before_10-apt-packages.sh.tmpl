@@ -9,8 +9,8 @@
 
 set -euo pipefail
 
-source "$XDG_DATA_HOME/chezmoi/files/functions/_logging"
-source "$XDG_DATA_HOME/chezmoi/files/functions/_utilities"
+source {{ joinPath .chezmoi.sourceDir "functions/_logging" }}
+source {{ joinPath .chezmoi.sourceDir "functions/_utilities" }}
 
 # Build package list from chezmoidata
 packages=(

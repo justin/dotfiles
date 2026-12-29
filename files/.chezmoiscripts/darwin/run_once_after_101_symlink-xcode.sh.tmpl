@@ -9,11 +9,12 @@ source {{ joinPath .chezmoi.sourceDir "functions/_logging" }}
 source {{ joinPath .chezmoi.sourceDir "functions/_utilities" }}
 
 local source_dir={{ .chezmoi.sourceDir }}/xcode
-local destination_dir=$XCODE_USER_DATA
+# XCODE_USER_DATA is only set in interactive shells, so do not rely on it here.
+local destination_dir={{ joinPath .chezmoi.homeDir "Library/Developer/Xcode/UserData" | quote }}
 
-if ! [ -d $XCODE_USER_DATA ]; then
-  info "Creating directory at ${XCODE_USER_DATA}."
-  mkdir -m 700 -p $XCODE_USER_DATA
+if ! [ -d "$destination_dir" ]; then
+  info "Creating directory at ${destination_dir}."
+  mkdir -m 700 -p "$destination_dir"
 fi
 
 echo "==> Symlinking Xcode Configuration and Settings."
