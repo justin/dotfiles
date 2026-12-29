@@ -37,6 +37,10 @@
 
 sourceDir = {{ .chezmoi.sourceDir | quote }}
 scriptTempDir = "~/tmp"
+{{ if eq .chezmoi.os "darwin" -}}
+# The download progress bar can leave iTerm in raw mode after a GitHub key lookup.
+progress = false
+{{ end -}}
 
 [data]
   name = "Justin Williams"
