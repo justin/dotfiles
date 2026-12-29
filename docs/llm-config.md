@@ -15,6 +15,11 @@ The Semble and AWS fragments are copied from upstream. Refresh them with
 `just semble-sync-instructions` and `just aws-sync-rules` instead of editing
 them by hand.
 
+The AWS fragment is not in the global instructions. It renders into the
+`aws-guidance` skill (`files/dot_agents/skills/aws-guidance/`), so it loads only
+for AWS work. Edit the skill's `description` to change when that happens. Every
+tool that reads `~/.agents/skills` can see it.
+
 ## MCP Servers
 
 Canonical MCP server definitions live in
