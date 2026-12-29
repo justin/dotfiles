@@ -47,11 +47,11 @@ create-sim platform='iphone' device_name='':
 
 [macos]
 create-ipad device_name='':
-    sim create_device iphone {{ quote(device_name) }}
+    sim create_device ipad {{ quote(device_name) }}
 
 [macos]
 create-iphone device_name='':
-    sim create_device ipad {{ quote(device_name) }}
+    sim create_device iphone {{ quote(device_name) }}
 
 [macos]
 reboot:

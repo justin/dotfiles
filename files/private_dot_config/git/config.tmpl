@@ -1,6 +1,10 @@
 [user]
   name = {{ .name }}
   useConfigOnly = true
+{{- if or .ephemeral .synology }}
+  # gitconfig.personal, which normally supplies the email, is not applied here.
+  email = {{ .email }}
+{{- end }}
 
 [include]
   path = {{ .chezmoi.homeDir }}/.config/git/gitconfig.personal

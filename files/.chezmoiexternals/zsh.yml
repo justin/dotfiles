@@ -12,11 +12,6 @@
   url: https://raw.githubusercontent.com/docker/cli/master/contrib/completion/zsh/_docker
   refreshPeriod: {{ .refresh_periods.week }}
 
-.config/zsh/functions/_eza:
-  type: git-repo
-  url: https://github.com/eza-community/eza.git
-  refreshPeriod: {{ .refresh_periods.week }}
-
 .config/zsh/functions/_tmuxinator:
   type: file
   url: https://raw.githubusercontent.com/tmuxinator/tmuxinator/master/completion/tmuxinator.zsh

@@ -10,6 +10,8 @@ if [[ ! -S "${SSH_AUTH_SOCK:-}" || "$SSH_AUTH_SOCK" == *1password* ]]; then
   unset launchd_ssh_auth_sock
 fi
 {{ else if eq .osid "linux-ubuntu" }}
-# Added by ssh-agent-setup
-export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
+# Use the local agent only when there is no live socket, so a forwarded agent survives login.
+if [[ ! -S "${SSH_AUTH_SOCK:-}" ]]; then
+  export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
+fi
 {{ end }}
