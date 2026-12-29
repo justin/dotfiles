@@ -5,6 +5,7 @@ bin
 .config/ghostty
 .config/claude/hooks/append_agentsmd_context.sh
 .config/pypoetry
+.config/vscode/copilot-instructions.md
 .config/zed
 .config/zsh/functions/_eza
 {{- if ne .osid "darwin" }}

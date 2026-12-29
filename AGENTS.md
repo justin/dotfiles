@@ -1,146 +1,53 @@
-# LLM Context Guide for Justin Williams' Dotfiles
+# Justin Williams' Dotfiles
 
-This file is the repository-wide source of truth for all LLM tools. Verify facts
-against the repository when they may have changed. Tool-specific files may add
-behavior unique to that tool, but must not duplicate, replace, or weaken these
-rules. Direct user instructions and higher-priority safety requirements win.
+Shared instructions for every LLM tool. Tool-specific files add only behavior
+unique to that tool.
 
-## Critical Constraints
+## Editing
 
-- Edit chezmoi source state under `files/`, not rendered files in the home
-  directory. `.chezmoiroot` maps the source root to `files`.
-- Preserve unrelated working-tree changes.
-- Do not run bootstrap/install scripts, package upgrades, or other
-  state-changing commands unless the task requires them and the user has
-  authorized their effects. A scoped `chezmoi apply` is pre-authorized after a
-  successful dry-run only when the requested change affects one managed file or
-  template, the dry-run confirms only its expected target would change, and it
-  does not require authentication, 1Password, network access, or execution of
-  chezmoi scripts. Ask Justin before applying whenever any condition is
-  uncertain.
-- Never hardcode or commit passwords, API keys, tokens, or other secrets.
-- Assume Apple silicon (`arm64`) on macOS. Keep Linux behavior explicit and
-  detect its architecture.
-- Use `.yml`, never `.yaml`, for new YAML files. The exception is
-  `files/private_dot_config/llm/templates/`, because `llm` only loads `.yaml`.
+- Edit chezmoi source state under `files/`, not the rendered files in the home
+  directory, because the next apply overwrites those.
+- Assume Apple silicon on macOS. Debian and Ubuntu are also supported, including
+  Codespaces and containers, on any architecture.
+- Use `.yml` for YAML, except in `files/private_dot_config/llm/templates/`,
+  because `llm` only loads `.yaml`.
+- Global npm packages and uv tools are listed in `files/.chezmoidata/shared.yml`,
+  and agent skills in `skills.yml` beside it.
+- Reference secrets through 1Password or environment data in templates. Don't
+  commit them. Ephemeral machines have no 1Password.
+- Read [docs/llm-config.md](docs/llm-config.md) before editing MCP servers, LLM
+  instruction fragments, or Claude, Codex, or Copilot settings.
+- Read [.github/workflows/AGENTS.md](.github/workflows/AGENTS.md) before editing
+  GitHub Actions.
 
-## Repository Model
+## Scripts
 
-- This is Justin's cross-platform dotfiles repository, managed by
-  [chezmoi](https://www.chezmoi.io/).
-- The primary platform is macOS. Debian and Ubuntu are also supported,
-  including Codespaces and containers.
-- Z shell (`zsh`) is the primary shell on every supported platform.
-- Follow the XDG Base Directory Specification where applicable.
+- Write scripts in zsh with `set -euo pipefail`. Use `sh` only where zsh may not
+  be installed yet, such as `install.sh`.
+- Don't name a zsh variable `path`, because it is tied to `PATH`.
+- Make `run_once_` and `run_onchange_` scripts idempotent, because chezmoi can
+  run them again.
+- Use the helpers in `files/functions/_logging` and `_utilities`, sourced with
+  `joinPath .chezmoi.sourceDir`. Ask before adding another logging abstraction.
 
-## Decision Rules
+## Commands that change the machine
 
-1. Make the smallest change that satisfies the request.
-2. Inspect the relevant source-state file and nearby examples before editing.
-3. Keep platform-specific behavior isolated with chezmoi templates, directory
-   layout, or Just attributes.
-4. Validate proportionally to the change, starting with read-only checks.
-5. Report checks that were not run and why.
+Ask Justin before running `chezmoi apply`, bootstrap scripts, package installs
+or upgrades, or `sudo`, unless the task already authorizes them. Test a fresh
+install only in a disposable environment.
 
-## Task Routing
-
-| Task | Start here |
-| --- | --- |
-| Managed file | Matching target path under `files/` |
-| Homebrew or APT package | `files/.chezmoidata/<platform>.yml` |
-| Global npm or uv tool | `files/.chezmoidata/shared.yml` |
-| Global agent skill | `files/.chezmoidata/skills.yml` |
-| LLM tool configuration | `docs/llm-config.md` |
-| Apply-time behavior | `files/.chezmoiscripts/<platform>/` |
-| Shared shell behavior | `files/functions/` |
-| General executable | `files/dot_local/bin/` |
-| Automation command | `files/private_dot_config/just/justfile` |
-| GitHub Actions | `.github/workflows/AGENTS.md` |
-
-Chezmoi filename attributes encode target behavior: `private_` restricts
-permissions, `dot_` maps to a leading dot, `executable_` sets the executable
-bit, and `.tmpl` enables templating. When a command, attribute, template
-function, or filename convention is uncertain, consult the official
-[user guide](https://www.chezmoi.io/user-guide/) and
-[reference](https://www.chezmoi.io/reference/) rather than inventing behavior.
-
-## Platform and Architecture
-
-- Do not add Intel macOS branches unless the task explicitly requires backward
-  compatibility.
-- On Linux, detect architecture. Use `.chezmoi.arch` in chezmoi templates.
-- In Just recipes, use `[macos]` and `[linux]` as demonstrated in
-  `files/private_dot_config/just/justfile`.
-- In templates, use `.chezmoi.os` for operating-system checks and existing data
-  such as `.osid` for distribution-specific checks.
-
-## Shell Conventions
-
-- Use `#!/usr/bin/env zsh` for zsh scripts and `set -euo pipefail` unless the
-  surrounding scripts intentionally use different error handling.
-- Use `#!/usr/bin/env sh` only for genuinely portable POSIX shell scripts; do
-  not use zsh syntax in them.
-- In zsh, `path` is a special array tied to `PATH`. Do not use `path` as a local
-  or loop variable name.
-- General-purpose executables under `files/dot_local/bin/` must use the
-  `executable_` attribute. They may omit a filename extension.
-- Chezmoi scripts belong under `files/.chezmoiscripts/`, must use a valid
-  `run_`, `run_once_`, or `run_onchange_` attribute, and should match the
-  existing `.sh.tmpl` naming convention. They do not need an executable bit.
-- Scripts should be idempotent, including `run_once_` and `run_onchange_`
-  scripts. Use `before_` or `after_` only when ordering matters.
-- Source `_logging` and `_utilities` with `joinPath .chezmoi.sourceDir`.
-- Use `files/functions/_logging`; ask before adding another logging abstraction.
-- Comments and documentation must be in English and explain intent or
-  non-obvious constraints.
-
-## Package and Tool Conventions
-
-- Homebrew manages macOS packages from `files/.chezmoidata/macos.yml`.
-- APT manages Debian and Ubuntu packages from
-  `files/.chezmoidata/ubuntu.yml`. Prefer `apt` over `apt-get` in user-facing
-  commands.
-- `uv` manages Python versions, environments, dependencies, and tools. Global
-  npm packages and uv tools are listed in `files/.chezmoidata/shared.yml`.
-- 1Password and `op` provide secrets on non-ephemeral machines. Reference
-  1Password or environment data from templates; never commit credentials.
-- Core tools are `zsh`, `chezmoi`, `just`, `git`, and `gh`. Check availability
-  before use and do not install missing tools unless authorized.
-
-## LLM Tool Configuration
-
-Read [docs/llm-config.md](docs/llm-config.md) before editing MCP servers, LLM
-instruction fragments, or Claude, Codex, or Copilot settings. It covers which
-fields chezmoi owns, how to remove an MCP server, and the `modify_` script rules.
+You can run a scoped `chezmoi apply` without asking when the change affects one
+managed file, a dry run shows only that target changing, and it needs no
+authentication, 1Password, network access, or chezmoi scripts.
 
 ## Validation
 
-Use the narrowest read-only check that exercises the change.
+- Managed file or template: `chezmoi diff`
+- Apply-time script: a syntax check plus `chezmoi apply --dry-run --verbose`,
+  which renders scripts but doesn't run them
+- Chezmoi data: `chezmoi data | jq .`
+- `.chezmoi.toml.tmpl`: `chezmoi execute-template --init < files/.chezmoi.toml.tmpl`
+- Justfile: `just --justfile files/private_dot_config/just/justfile --list`
 
-| Change | Required validation |
-| --- | --- |
-| Documentation | Diff/readability check; Markdown checker when available |
-| Chezmoi data | `chezmoi data \| jq .` |
-| Managed file or template | `chezmoi diff` and relevant template rendering; if applying under the single-file allowance, a successful scoped dry-run |
-| Apply-time script | Shell syntax check plus `chezmoi apply --dry-run --verbose` |
-| `.chezmoi.toml.tmpl` | `chezmoi execute-template --init --promptString email=test@example.com < files/.chezmoi.toml.tmpl` |
-| Justfile | `just --justfile files/private_dot_config/just/justfile --list` |
-
-Use `chezmoi doctor` for repository or environment health. Network warnings may
-be non-fatal.
-
-`chezmoi diff` and `chezmoi apply --dry-run` can include unrelated local
-target-state differences. Review and report them; do not overwrite or "fix"
-them as part of an unrelated task. Dry-run mode renders scripts but does not
-execute them, so it does not replace syntax checks or focused script tests.
-
-## Security and Reliability
-
-- Validate external input and quote shell expansions.
-- Prefer secure temporary directories with cleanup traps.
-- Treat `chezmoi apply`, bootstrap scripts, package recipes, `sudo`, and network
-  downloads as state-changing operations, not validation commands. The
-  single-file `chezmoi apply` allowance in Critical Constraints is the only
-  exception to requesting authorization first.
-- Test fresh installation only in an explicitly disposable environment or when
-  the user specifically requests it.
+Diffs and dry runs can include unrelated local differences. Report those and
+leave them alone.

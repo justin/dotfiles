@@ -15,12 +15,11 @@
 
 ## Development guidelines
 
-- Match surrounding code and follow the repository's `.editorconfig`. Use available formatters and linters for changed files.
+- Follow the repository's `.editorconfig`. Use available formatters and linters for changed files.
 - Refactor existing duplication only when required by the task or when a local refactor is smaller and safer than duplicating behavior.
 - Write comments and documentation in English. Preserve useful comments and explain non-obvious constraints. Keep names and comments evergreen.
 - Update documentation when a change makes it inaccurate or incomplete.
 - Avoid tautological labels, tests, and UI components.
-- Never hardcode passwords, API keys, or other sensitive data.
 
 ## Context compaction
 
