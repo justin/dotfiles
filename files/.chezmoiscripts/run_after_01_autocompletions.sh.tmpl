@@ -11,7 +11,8 @@ if type_exists 'swift'; then
 fi
 
 if type_exists 'chezmoi'; then
-  chezmoi completion zsh --output="$ZDOTDIR/functions/_chezmoi"
+  # Avoid waiting for a terminal color query while the parent holds the state lock.
+  TERM=dumb chezmoi completion zsh --output="$ZDOTDIR/functions/_chezmoi"
   success "Successfully generated chezmoi autocompletions."
 fi
 
