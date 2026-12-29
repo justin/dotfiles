@@ -1,11 +1,11 @@
 {{- /* Merges owned Codex config.toml fields over the live file (.chezmoi.stdin):
-       - owned settings (model, personality, sandbox defaults, notify, ...) from
-         codex-config-owned.toml.tmpl
-       - mcp_servers tagged "codex" from the canonical llm-mcp-base(+darwin) data
-       Everything else (projects, marketplaces, plugins, desktop, features,
-       hooks.state, memories, apps, tui, shell_environment_policy, and
-       approvals_reviewer) is Codex's own runtime/trust state and passes through
-       untouched. Shared by every Codex config.toml this repo manages (the
+       - owned settings (personality, web_search, and some desktop and features
+         keys) from codex-config-owned.toml.tmpl
+       - notify (macOS) and sandbox_workspace_write, set below
+       - mcp_servers tagged "codex" from the canonical llm-mcp-base data
+       Everything else (model, approval_policy, sandbox_mode, projects,
+       marketplaces, plugins, other desktop and features keys, ...) is Codex's
+       own state and passes through untouched. Shared by every Codex config.toml this repo manages (the
        default ~/.config/codex and Xcode's CodingAssistant/codex).
 
        mcp_servers gets reconciliation, not a plain merge: any existing entry

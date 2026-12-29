@@ -21,7 +21,8 @@ rules. Direct user instructions and higher-priority safety requirements win.
 - Never hardcode or commit passwords, API keys, tokens, or other secrets.
 - Assume Apple silicon (`arm64`) on macOS. Keep Linux behavior explicit and
   detect its architecture.
-- Use `.yml`, never `.yaml`, for new YAML files.
+- Use `.yml`, never `.yaml`, for new YAML files. The exception is
+  `files/private_dot_config/llm/templates/`, because `llm` only loads `.yaml`.
 
 ## Repository Model
 
@@ -46,7 +47,10 @@ rules. Direct user instructions and higher-priority safety requirements win.
 | Task | Start here |
 | --- | --- |
 | Managed file | Matching target path under `files/` |
-| Package change | `files/.chezmoidata/<platform>.yml` |
+| Homebrew or APT package | `files/.chezmoidata/<platform>.yml` |
+| Global npm or uv tool | `files/.chezmoidata/shared.yml` |
+| Global agent skill | `files/.chezmoidata/skills.yml` |
+| LLM tool configuration | `docs/llm-config.md` |
 | Apply-time behavior | `files/.chezmoiscripts/<platform>/` |
 | Shared shell behavior | `files/functions/` |
 | General executable | `files/dot_local/bin/` |
@@ -96,51 +100,18 @@ function, or filename convention is uncertain, consult the official
 - APT manages Debian and Ubuntu packages from
   `files/.chezmoidata/ubuntu.yml`. Prefer `apt` over `apt-get` in user-facing
   commands.
-- `uv` manages Python versions, environments, dependencies, and tools.
+- `uv` manages Python versions, environments, dependencies, and tools. Global
+  npm packages and uv tools are listed in `files/.chezmoidata/shared.yml`.
 - 1Password and `op` provide secrets on non-ephemeral machines. Reference
   1Password or environment data from templates; never commit credentials.
 - Core tools are `zsh`, `chezmoi`, `just`, `git`, and `gh`. Check availability
   before use and do not install missing tools unless authorized.
 
-## LLM Tool Customization Ownership
+## LLM Tool Configuration
 
-Canonical MCP server definitions live in `files/.chezmoitemplates/llm-mcp-base.yml.tmpl`,
-tagged with `tools:` and `platforms:`. Per-tool adapters filter this data through
-`files/.chezmoitemplates/llm-mcp-for-tool.json.tmpl`.
-
-Several live config files mix declared preferences with tool-owned runtime
-state (auth, sessions, caches, trust). These are managed with chezmoi
-`modify_` scripts, not full-file templates, so `chezmoi apply` merges owned
-fields in and leaves everything else untouched. A `modify_` file must NOT use
-the `.tmpl` extension if it contains the `chezmoi:modify-template` marker
-comment — `.tmpl` triggers a first-pass template render before `.chezmoi.stdin`
-is populated, which fails. The marker comment itself is what tells chezmoi to
-treat the file as a template with stdin wired up.
-
-Files whose `mcpServers`/`mcp_servers` is listed below as owned use
-reconciliation, not a plain merge: any existing entry whose name is still
-present in `llm-mcp-base.yml.tmpl` is fully owned, so untagging a server for
-a tool (emptying its `tools` list, not deleting the whole entry) deletes it
-from that tool's already-applied files on the next apply. Deleting a
-server's entry outright, instead of untagging it, makes it indistinguishable
-from a key some other process injected (e.g. Codex's `node_repl`), so it will
-NOT be auto-removed from files this has already applied to — untag first,
-apply, then delete the now-unreferenced entry. Claude's `enabledPlugins`
-reconciliation (see below) doesn't have this limitation, since marketplace
-suffixes give it a stable ownership boundary that MCP server names lack.
-
-| Target | Managed (owned) | Preserved (live-only) |
-| --- | --- | --- |
-| `~/.config/claude/settings.json` | `cleanupPeriodDays`, `includeCoAuthoredBy`, `permissions`, `autoMode`, `enableWorkflows`, `editorMode`, `enabledPlugins` entries under `@claude-plugins-official` | Any other key (e.g. `effortLevel` and `hooks`), any `enabledPlugins` entry from another marketplace |
-| `~/.claude.json` | `mcpServers` (tag `claude`) | Everything else (auth, caches, sessions, `projects`, ...) |
-| `~/.codex/config.toml` | `model`, `model_reasoning_effort`, `personality`, `project_doc_fallback_filenames`, `web_search`, `notify`, `approval_policy`, `sandbox_mode`, `sandbox_workspace_write`, `mcp_servers` (tag `codex`), and the keys under `desktop`, `features`, and `plugins` listed in `codex-config-owned.toml.tmpl` | `projects`, `marketplaces`, any other `desktop`, `features`, or `plugins` key, `hooks.state`, `memories`, `apps`, `tui`, `shell_environment_policy`, `approvals_reviewer`, and the `node_repl`/`computer-use` MCP entries the ChatGPT app injects |
-
-Codex plugin enablement (`[plugins."name@marketplace"]`) uses a plain merge,
-not reconciliation: entries listed in `codex-config-owned.toml.tmpl` have their
-`enabled` value set, and every other entry is preserved. Removing an entry from
-the template stops managing it but does not delete it from live files. The
-marketplaces ship with and regenerate from the ChatGPT/Codex app itself, so
-there is no stable ownership boundary like Claude's marketplace suffixes.
+Read [docs/llm-config.md](docs/llm-config.md) before editing MCP servers, LLM
+instruction fragments, or Claude, Codex, or Copilot settings. It covers which
+fields chezmoi owns, how to remove an MCP server, and the `modify_` script rules.
 
 ## Validation
 
