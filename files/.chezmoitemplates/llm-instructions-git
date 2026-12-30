@@ -1,5 +1,10 @@
 ## Git workflow
 
-Use `jww-git-workflow` as Justin's standard for Git and pull-request work,
-including commits, amendments, publication, and approval boundaries. Follow
-repository-specific conventions as directed by the skill.
+- Use `jww-git-workflow` before changing Git state, publishing work,
+  reviewing pull requests, or resolving CI failures. Skip routine
+  read-only Git inspection.
+- Follow repository-specific conventions for branches, commits,
+  validation, and pull requests.
+- Preserve unrelated work, including existing staged changes.
+- Complete authorized Git and pull-request work without asking for
+  redundant approval. Follow the skill's authorization boundaries.
